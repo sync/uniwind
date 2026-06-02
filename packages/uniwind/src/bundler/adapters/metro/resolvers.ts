@@ -119,14 +119,21 @@ export const webResolver = ({
     moduleName,
     platform,
     resolver,
+    bundlerConfig,
 }: ResolverConfig) => {
     const resolution = resolver(context, moduleName, platform)
     const resolvedNodeModulesPath = resolution.type === 'sourceFile'
         ? resolution.filePath.split(`${sep}node_modules${sep}`).at(-1) ?? ''
         : ''
 
+    const isInternal = isInternalOrigin(context.originModulePath)
+
+    if (!isInternal && bundlerConfig.thirdPartyModules.expoUI && moduleName === '@expo/ui') {
+        return resolver(context, 'uniwind/expo-ui', platform)
+    }
+
     if (
-        isInternalOrigin(context.originModulePath)
+        isInternal
         || resolution.type !== 'sourceFile'
         || !resolvedNodeModulesPath.startsWith(`react-native-web${sep}`)
     ) {
