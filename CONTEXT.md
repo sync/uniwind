@@ -53,6 +53,8 @@ Package subpath exports:
 - `uniwind`: main runtime API. `package.json` also sets top-level `react-native` (`./src/index.ts`) and `main` (`./dist/common/index.js`), mirroring `exports["."]`, so Metro can still resolve the root entry when it skips `exports` (file-map miss, installer stub, older resolvers). Keep both: without `main` Metro defaults to a non-existent `index`.
 - `uniwind/components`: React Native component replacements.
 - `uniwind/components/*`: individual component replacements.
+- `uniwind/expo-ui`: `@expo/ui` universal component replacements.
+- `uniwind/expo-ui/swift-ui` and `uniwind/expo-ui/jetpack-compose`: native Expo UI passthrough subpaths reserved for wrappers.
 - `uniwind/metro`: Metro adapter.
 - `uniwind/vite`: Vite plugin.
 - `uniwind/types`: generated/user-facing type support.
@@ -126,9 +128,9 @@ Metro integration:
 - Metro transformer worker selection is lazy, cached per Expo/non-Expo config type, and follows Expo transformer paths or Expo-specific config markers.
 - Native platform CSS transforms into a JS module that calls `Uniwind.__reinit(...)` with a fingerprint of the generated styles and themes. During development, the native runtime skips reinitialization when that fingerprint is unchanged.
 - Web platform CSS transforms into CSS plus web runtime setup.
-- Resolver swaps React Native component imports to Uniwind-aware implementations where needed.
 - On native, `react-native` resolves to `src/components/index.ts`, which defines lazy getters for the Uniwind wrappers and forwards every other key of the real `react-native` module through lazy getters, so new React Native or out-of-tree platform exports pass through without a hand-written list.
 - On web, imports originating inside React Native Web keep their original components, preventing cycles through Uniwind wrappers. Animated component imports still receive wrappers, matching the native resolver, and the internal `createOrderedCSSStyleSheet` override remains active. Application and third-party component imports still resolve to styled wrappers.
+- Resolver swaps React Native component imports to Uniwind-aware implementations where needed, and can rewrite enabled Expo UI entrypoints to Uniwind subpaths.
 - `uniwind` and `uniwind/*` requests resolve from `<projectRoot>/package.json`, so every importer gets the app's copy. If the configured resolver returns a source file outside this package (e.g. Expo autolinking resolution picks a hoisted public `uniwind` while Pro is installed under an alias such as `"uniwind": "npm:uniwind-pro"`), the request is resolved again with Metro's default `metro-resolver`.
 
 Vite integration:
