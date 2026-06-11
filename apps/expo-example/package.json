@@ -11,7 +11,7 @@
     },
     "dependencies": {
         "@expo/metro-runtime": "58.0.15",
-        "@expo/ui": "56.0.15",
+        "@expo/ui": "58.0.30",
         "expo": "catalog:",
         "expo-splash-screen": "58.0.11",
         "expo-status-bar": "58.0.4",
