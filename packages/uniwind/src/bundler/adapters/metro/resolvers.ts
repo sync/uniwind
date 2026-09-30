@@ -8,7 +8,7 @@ type ResolverConfig = {
     resolver: CustomResolver
     context: CustomResolutionContext
     moduleName: string
-    bundlerConfig: UniwindBundlerConfig
+    bundlerConfig?: UniwindBundlerConfig
 }
 
 let cachedInternalBasePath: string | null = null
@@ -100,7 +100,7 @@ export const nativeResolver = ({
 
     const expoUIReplacement = EXPO_UI_MODULES[moduleName]
 
-    if (bundlerConfig.thirdPartyModules.expoUI && expoUIReplacement !== undefined) {
+    if (bundlerConfig?.thirdPartyModules.expoUI && expoUIReplacement !== undefined) {
         return resolver(context, expoUIReplacement, platform)
     }
 
@@ -138,7 +138,7 @@ export const webResolver = ({
 
     const expoUIReplacement = EXPO_UI_MODULES[moduleName]
 
-    if (!isInternal && bundlerConfig.thirdPartyModules.expoUI && expoUIReplacement !== undefined) {
+    if (!isInternal && bundlerConfig?.thirdPartyModules.expoUI && expoUIReplacement !== undefined) {
         return resolver(context, expoUIReplacement, platform)
     }
 

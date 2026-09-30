@@ -1,3 +1,4 @@
+import type { ModifierConfig } from '@expo/ui/jetpack-compose/modifiers'
 import { render } from '@testing-library/react-native'
 import * as React from 'react'
 import {
@@ -31,7 +32,7 @@ const variants = [
 
 describe('Expo UI Jetpack Compose Progress indicators', () => {
     test.each(variants)('maps color class names for %s and preserves native props', (_, Component, testID, variantProps) => {
-        const modifiers = []
+        const modifiers: ModifierConfig[] = []
         const { getByTestId } = render(
             React.createElement(Component, {
                 ...variantProps,

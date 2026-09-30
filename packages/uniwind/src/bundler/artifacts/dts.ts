@@ -2,7 +2,7 @@ import { isDefined } from '@/common/utils'
 import fs from 'fs'
 import { writeFileAtomicSync } from './writeFileAtomic'
 
-export const buildDtsFile = (dtsPath: string, stringifiedThemes: string, includeExpoUITypes: boolean) => {
+export const buildDtsFile = (dtsPath: string, stringifiedThemes: string, includeExpoUITypes = false) => {
     const oldDtsContent = fs.existsSync(dtsPath)
         ? fs.readFileSync(dtsPath, 'utf-8')
         : ''
