@@ -19,6 +19,7 @@ export {
     LinearProgressIndicator,
     LinearWavyProgressIndicator,
 } from './Progress'
+export { SegmentedButton } from './SegmentedButton'
 export { Shape } from './Shape'
 export { Slider } from './Slider'
 export { Snackbar } from './Snackbar'

@@ -64,6 +64,10 @@ declare module '@expo/ui' {
 }
 
 declare module '@expo/ui/swift-ui' {
+    function Picker<T extends string | number | null>(
+        props: import('@expo/ui/swift-ui').PickerProps<T> & { className?: string },
+    ): import('react').ReactElement
+
     interface ImageProps {
         colorClassName?: string
     }
@@ -122,6 +126,21 @@ declare module '@expo/ui/swift-ui' {
 }
 
 declare module '@expo/ui/jetpack-compose' {
+    interface SegmentedButtonProps {
+        activeBorderColorClassName?: string
+        activeContentColorClassName?: string
+        inactiveBorderColorClassName?: string
+        inactiveContentColorClassName?: string
+        disabledActiveBorderColorClassName?: string
+        disabledActiveContentColorClassName?: string
+        disabledInactiveBorderColorClassName?: string
+        disabledInactiveContentColorClassName?: string
+        activeContainerColorClassName?: string
+        inactiveContainerColorClassName?: string
+        disabledActiveContainerColorClassName?: string
+        disabledInactiveContainerColorClassName?: string
+    }
+
     interface BadgeProps {
         containerColorClassName?: string
         contentColorClassName?: string
