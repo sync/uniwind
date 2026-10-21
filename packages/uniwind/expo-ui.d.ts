@@ -1,4 +1,10 @@
 declare module '@expo/ui' {
+    interface BottomSheetProps {
+        containerColorClassName?: string
+        contentColorClassName?: string
+        scrimColorClassName?: string
+    }
+
     interface ButtonProps {
         className?: string
     }

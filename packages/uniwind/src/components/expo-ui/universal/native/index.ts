@@ -1,4 +1,5 @@
 export * from '@expo/ui'
+export { BottomSheet } from './BottomSheet'
 export { Button } from './Button'
 export { Checkbox } from './Checkbox'
 export { Column } from './Column'
