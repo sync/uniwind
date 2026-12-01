@@ -24,7 +24,7 @@ const FieldGroupBase = (props: FieldGroupProps) => {
     return (
         <ExpoFieldGroup
             {...props}
-            style={StyleSheet.flatten([style, props.style])}
+            style={StyleSheet.flatten([style, props.style]) as typeof props.style}
         />
     )
 }
@@ -39,7 +39,7 @@ const FieldGroupSection = (props: FieldSectionProps) => {
     return (
         <ExpoFieldGroup.Section
             {...props}
-            style={StyleSheet.flatten([style, props.style])}
+            style={StyleSheet.flatten([style, props.style]) as typeof props.style}
         />
     )
 }

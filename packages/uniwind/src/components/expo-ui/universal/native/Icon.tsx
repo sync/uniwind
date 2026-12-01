@@ -17,7 +17,7 @@ export const Icon = copyComponentProperties(ExpoIcon, (props: IconProps) => {
             {...props}
             color={props.color ?? color}
             size={props.size ?? size}
-            style={StyleSheet.flatten([style, props.style])}
+            style={StyleSheet.flatten([style, props.style]) as typeof props.style}
         />
     )
 })

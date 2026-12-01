@@ -12,7 +12,7 @@ export const Button = copyComponentProperties(ExpoButton, (props: ButtonProps) =
     return (
         <ExpoButton
             {...props}
-            style={StyleSheet.flatten([style, props.style])}
+            style={StyleSheet.flatten([style, props.style]) as typeof props.style}
             modifiers={addModifiersFromStyle(style, props.modifiers)}
         />
     )

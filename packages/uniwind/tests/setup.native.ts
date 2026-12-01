@@ -7,13 +7,9 @@ import { SAFE_AREA_INSET_BOTTOM, SAFE_AREA_INSET_LEFT, SAFE_AREA_INSET_RIGHT, SA
 
 jest.spyOn(Dimensions, 'get').mockReturnValue({ width: SCREEN_WIDTH, height: SCREEN_HEIGHT, scale: 1, fontScale: 1 })
 
-const workerId = process.env.JEST_WORKER_ID ?? '0'
-const generatedDtsFile = `uniwind-types.native.${workerId}.d.ts`
-
 beforeAll(async () => {
     const bundlerConfig = UniwindBundlerConfig.fromMetroConfig({
         cssEntryFile: './tests/test.css',
-        dtsFile: generatedDtsFile,
     }, Platform.iOS)
     // tests/test.css imports this package's uniwind.css, which npm publishes as it is on disk,
     // so build it like a project without theme variables instead of from the test themes.
@@ -31,10 +27,6 @@ beforeAll(async () => {
         });
     `,
     )
-})
-
-afterAll(() => {
-    rmSync(generatedDtsFile, { force: true })
 })
 
 afterEach(() => {

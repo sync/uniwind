@@ -16,7 +16,7 @@ export const Text = copyComponentProperties(ExpoText, (props: TextProps) => {
         <ExpoText
             {...props}
             numberOfLines={props.numberOfLines ?? (style as StyleWithWebkitLineClamp).WebkitLineClamp}
-            style={StyleSheet.flatten([style, props.style])}
+            style={StyleSheet.flatten([style, props.style]) as typeof props.style}
             textStyle={StyleSheet.flatten([style, props.textStyle]) as TextProps['textStyle']}
         />
     )

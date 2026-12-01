@@ -1,3 +1,5 @@
+import type { DatePickerColorClasses } from './dist/module/components/expo-ui/jetpack-compose/date-picker-colors'
+
 declare module '@expo/ui' {
     interface BottomSheetProps {
         containerColorClassName?: string
@@ -152,11 +154,19 @@ declare module '@expo/ui/jetpack-compose' {
         contentColorClassName?: string
     }
 
-    interface DateTimePickerProps {
+    interface DateTimePickerProps extends DatePickerColorClasses {
         colorClassName?: string
     }
 
-    interface DatePickerDialogProps {
+    interface DatePickerDialogProps extends DatePickerColorClasses {
+        colorClassName?: string
+    }
+
+    interface DateRangePickerProps extends DatePickerColorClasses {
+        colorClassName?: string
+    }
+
+    interface DateRangePickerDialogProps extends DatePickerColorClasses {
         colorClassName?: string
     }
 

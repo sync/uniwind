@@ -20,7 +20,7 @@ export const Row = copyComponentProperties(ExpoRow, (props: RowProps) => {
             {...props}
             alignment={props.alignment ?? alignment}
             spacing={props.spacing ?? (typeof style.gap === 'number' ? style.gap : undefined)}
-            style={StyleSheet.flatten([style, props.style])}
+            style={StyleSheet.flatten([style, props.style]) as typeof props.style}
         />
     )
 })

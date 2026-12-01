@@ -14,7 +14,7 @@ export const Spacer = copyComponentProperties(ExpoSpacer, (props: SpacerProps) =
             {...props}
             flexible={props.flexible ?? style.flex === 1}
             size={props.size ?? size}
-            style={StyleSheet.flatten([style, props.style])}
+            style={StyleSheet.flatten([style, props.style]) as typeof props.style}
         />
     )
 })

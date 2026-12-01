@@ -11,7 +11,7 @@ export const ScrollView = copyComponentProperties(ExpoScrollView, (props: Scroll
     return (
         <ExpoScrollView
             {...props}
-            style={StyleSheet.flatten([style, props.style])}
+            style={StyleSheet.flatten([style, props.style]) as typeof props.style}
         />
     )
 })

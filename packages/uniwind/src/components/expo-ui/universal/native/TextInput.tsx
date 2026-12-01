@@ -30,7 +30,7 @@ export const TextInput = copyComponentProperties(ExpoTextInput, (props: TextInpu
             placeholderTextColor={props.placeholderTextColor ?? placeholderTextColor}
             selectionColor={props.selectionColor ?? selectionColor}
             selectionHandleColor={props.selectionHandleColor ?? selectionHandleColor}
-            style={StyleSheet.flatten([style, props.style])}
+            style={StyleSheet.flatten([style, props.style]) as typeof props.style}
             textStyle={StyleSheet.flatten([textStyle, props.textStyle]) as TextInputProps['textStyle']}
             onFocus={() => {
                 setIsFocused(true)

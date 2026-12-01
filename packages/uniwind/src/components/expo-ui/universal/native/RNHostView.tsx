@@ -9,7 +9,7 @@ export const RNHostView = copyComponentProperties(ExpoRNHostView, (props: RNHost
     return (
         <ExpoRNHostView
             {...props}
-            style={StyleSheet.flatten([style, props.style])}
+            style={StyleSheet.flatten([style, props.style]) as typeof props.style}
         />
     )
 })

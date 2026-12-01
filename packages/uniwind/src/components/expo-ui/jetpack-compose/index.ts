@@ -1,6 +1,6 @@
 export * from '@expo/ui/jetpack-compose'
 export { Badge } from './Badge'
-export { DatePickerDialog, DateTimePicker, TimePickerDialog } from './DatePicker'
+export { DatePickerDialog, DateRangePicker, DateRangePickerDialog, DateTimePicker, TimePickerDialog } from './DatePicker'
 export { HorizontalDivider, VerticalDivider } from './Divider'
 export { DropdownMenu } from './DropdownMenu'
 export {
